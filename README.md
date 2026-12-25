@@ -110,3 +110,29 @@ GitHub is used to maintain version control and record development progress.
 
 Student project – CET2007 Functional Application Design and Development.
 
+
+
+##### Testing Instructions
+
+The application includes a separate MSTest project named TaskProjectTracker.Tests.
+
+To run the unit tests:
+
+1. Open TaskProjectTracker.slnx in Visual Studio 2026.
+2. Open the Test menu.
+3. Select Test Explorer.
+4. Click Run All Tests.
+5. Check the test results.
+
+
+
+##### The unit tests cover:
+
+* Adding a valid task.
+* Retrieving a task by ID.
+* Checking duplicate task IDs.
+* Updating an existing task.
+* Deleting an existing task.
+
+All five unit tests passed successfully during testing.
+
