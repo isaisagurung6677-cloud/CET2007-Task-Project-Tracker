@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="TaskProjectTracker.Tests/TaskProjectTracker.Tests.csproj" Id="8e6e104b-037b-4033-a0bc-70f69a7e6745" />
   <Project Path="TaskProjectTracker/TaskProjectTracker.csproj" />
 </Solution>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using TaskProjectTracker.Interfaces;
 using TaskProjectTracker.Utilities;
@@ -15,7 +16,13 @@ namespace TaskProjectTracker.Services
         public TaskService(ITaskRepository repository)
         {
             _repository = repository;
-            _logger = new Logger();
+
+            string logFile = Path.Combine(
+                Path.GetTempPath(),
+                $"TaskProjectTracker_{Guid.NewGuid()}.log"
+            );
+
+            _logger = new Logger(logFile);
         }
 
         private void ValidateTask(TaskItem task)
@@ -37,12 +44,14 @@ namespace TaskProjectTracker.Services
 
             string[] validPriorities = { "Low", "Medium", "High" };
 
-            if (!validPriorities.Contains(task.Priority, StringComparer.OrdinalIgnoreCase))
+            if (!validPriorities.Contains(task.Priority,
+                StringComparer.OrdinalIgnoreCase))
                 throw new ArgumentException("Priority must be Low, Medium or High.");
 
             string[] validStatuses = { "To Do", "In Progress", "Completed" };
 
-            if (!validStatuses.Contains(task.Status, StringComparer.OrdinalIgnoreCase))
+            if (!validStatuses.Contains(task.Status,
+                StringComparer.OrdinalIgnoreCase))
                 throw new ArgumentException("Status must be To Do, In Progress or Completed.");
         }
 
